@@ -1,18 +1,27 @@
 return {
-  "nvim-treesitter/nvim-treesitter",
-  opts = function(_, opts)
-    opts.ensure_installed = vim.list_extend(opts.ensure_installed or {}, { "move" })
-
-    ---@class ParserInfo
-    local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
-    parser_config.move = {
-      install_info = {
-        url = "https://github.com/0xangelo/tree-sitter-move",
-        branch = "main",
-        files = { "src/parser.c" },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    init = function()
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "TSUpdate",
+        callback = function()
+          require("nvim-treesitter.parsers").move = {
+            install_info = {
+              url = "https://github.com/0xangelo/tree-sitter-move",
+              branch = "main",
+              queries = "queries",
+            },
+          }
+        end,
+      })
+    end,
+  },
+  {
+    "AstroNvim/astrocore",
+    opts = {
+      treesitter = {
+        ensure_installed = { "move" },
       },
-    }
-
-    return opts
-  end,
+    },
+  },
 }
