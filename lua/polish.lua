@@ -18,5 +18,10 @@ if not vim.g.neovide then
   })
 end
 
+-- gruvbox-baby is dark-only. Neovide 0.16+ sets 'background' to match the macOS appearance unless
+-- it was set already, and with "light" the groups gruvbox-baby doesn't define (WinBar, for one) fall
+-- back to Neovim's light defaults: the winbar turns into a white bar.
+vim.opt.background = "dark"
+
 vim.opt.wrap = true          -- enable visual line wrapping
 vim.opt.linebreak = true     -- wrap at word boundaries (don't split words)
