@@ -4,6 +4,30 @@
 
 A template for getting started with [AstroNvim](https://github.com/AstroNvim/AstroNvim)
 
+## Migrating from AstroNvim v5
+
+For NixOS machines, use Neovim from the main `nixpkgs` input and remove the separate
+Neovim 0.11 package input and override. Add the Tree-sitter CLI and a C compiler to
+Neovim's `programs.neovim.extraPackages`; this keeps them available to Neovim without
+adding them to the general shell environment:
+
+```nix
+programs.neovim.extraPackages = with pkgs; [
+  clang
+  tree-sitter
+];
+```
+
+Then rebuild and activate the Home Manager configuration before launching Neovim. The
+configuration in this repository targets AstroNvim v6 (`version = "^6"`), registers
+the custom Move parser using the current Tree-sitter API, and puts Mason's binaries
+after Nix-provided tools on Neovim's `PATH`.
+
+In Neovim, run `:Lazy sync`. After it finishes, run `:Lazy build nvim-treesitter` to
+compile the installed parsers. This build is necessary even if `:Lazy sync` reports a
+Tree-sitter build failure; retry it after the Nix-provided CLI and compiler are on
+Neovim's `PATH`.
+
 ## 🛠️ Installation
 
 #### Make a backup of your current nvim and shared folder
