@@ -19,6 +19,9 @@ return {
   -- does not play nicely with list-like tables
   ---@param opts AstroLSPOpts
   opts = function(_, opts)
+    -- code lenses start off; `<Leader>uL` toggles them
+    opts.features = opts.features or {}
+    opts.features.codelens = false
     -- safely extend the servers list
     opts.servers = opts.servers or {}
     vim.list_extend(opts.servers, {
